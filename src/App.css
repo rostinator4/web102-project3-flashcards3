@@ -19,7 +19,7 @@ body{
 .buttons {
   display: flex;
   justify-content: center;
-  gap: 2rem;
+  gap: 1.5rem;
   margin-top: 2rem;
 }
 
@@ -35,8 +35,20 @@ body{
   background-color: #4a5568;
   color: white;
 }
+.button-shuffle{
+  padding: 0.75rem 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #4a5568;
+  color: white;
+}
 
 .button-next:hover,
+.button-shuffle:hover,
 .button-back:hover {
   background-color: #2d3748;
   transform: scale(1.05);
@@ -44,15 +56,20 @@ body{
 }
 
 .button-next:active,
+.button-shuffle:active,
 .button-back:active {
   transform: scale(0.98);
 }
 
 .button-next::before {
-  content: '← Back';
+  content: '←';
 }
 
 .button-back::before {
-  content: 'Next →';
+  content: '→';
+}
+
+.button-shuffle::before{
+  content: 'Shuffle'
 }
 

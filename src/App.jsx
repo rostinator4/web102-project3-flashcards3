@@ -57,8 +57,15 @@ function App() {
     }
   ];
 
+  const [shuffledOrder, setOrder] = useState(() => {
+    let order = [];
+    for (let i = 0; i < flashcards.length; i++) {
+      order[i] = i;
+    }
+    return order;
+  })
 
-  const shuffledOrder = useMemo(() => {
+  const handleShuffle = () => {
     const order = [...Array(flashcards.length).keys()]
 
     for (let i = order.length - 1; i > 0; i--) {
@@ -66,10 +73,12 @@ function App() {
       [order[i], order[j]] = [order[j], order[i]]
     }
 
-    return order;
-  }, [flashcards.length])
+    setOrder(order)
+  }
+
 
   const [index, setIndex] = useState(0)
+
   const shuffledIndices = shuffledOrder
 
   const nextCard = () => {
@@ -95,17 +104,19 @@ function App() {
         Flip each card to test your understanding.
       </h3>
       <h3>Number of cards: {flashcards.length}</h3>
-      <Card question={currentCard.question}
+      <Card
+        question={currentCard.question}
         answer={currentCard.answer}
-        category={currentCard.category}></Card>
+        category={currentCard.category}
+      ></Card>
       <div className='buttons'>
         <button onClick={previousCard} className='button-next'></button>
         <button onClick={nextCard} className='button-back'></button>
+        <button onClick={handleShuffle} className='button-shuffle'></button>
       </div>
-
     </div>
 
   )
 }
 
-export default App
+export default App;
