@@ -23,8 +23,52 @@ body{
   margin-top: 2rem;
 }
 
+.input-block {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+input {
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  font-family: 'Playfair Display', serif;
+  border: none;
+  border-radius: 8px;
+  background-color: #4a5568;
+  color: white;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  background-color: #2d3748;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: scale(1.02);
+}
+
+input::placeholder {
+  color: #cbd5e0;
+}
+
+
+
 .button-next,
 .button-back {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #4a5568;
+  color: white;
+}
+
+.button-guess{
   padding: 0.75rem 1.5rem;
   font-size: 1rem;
   font-weight: 700;
@@ -73,3 +117,6 @@ body{
   content: 'Shuffle'
 }
 
+.button-guess::before{
+  content: 'Guess';
+}

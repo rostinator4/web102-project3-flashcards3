@@ -56,7 +56,8 @@ function App() {
       category: "CS"
     }
   ];
-
+  
+  //sets initial indicies to default
   const [shuffledOrder, setOrder] = useState(() => {
     let order = [];
     for (let i = 0; i < flashcards.length; i++) {
@@ -64,20 +65,21 @@ function App() {
     }
     return order;
   })
+  const [index, setIndex] = useState(0)
+  const [guess, setGuess] = useState("")
 
   const handleShuffle = () => {
     const order = [...Array(flashcards.length).keys()]
 
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
+      //swaps elements
       [order[i], order[j]] = [order[j], order[i]]
     }
 
     setOrder(order)
   }
 
-
-  const [index, setIndex] = useState(0)
 
   const shuffledIndices = shuffledOrder
 
@@ -109,6 +111,11 @@ function App() {
         answer={currentCard.answer}
         category={currentCard.category}
       ></Card>
+      <div className='input-block'>
+        <h3>Guess the answer here:</h3>
+        <input type="text" className='input-line' />
+        <button className='button-guess'></button>
+      </div>
       <div className='buttons'>
         <button onClick={previousCard} className='button-next'></button>
         <button onClick={nextCard} className='button-back'></button>
