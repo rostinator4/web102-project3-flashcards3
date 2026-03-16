@@ -12,17 +12,17 @@ function App() {
     },
     {
       question: "What is the integral of x²?",
-      answer: "x³ / 3 + C",
+      answer: "x^3 / 3 + C",
       category: "Math"
     },
     {
       question: "What is the Pythagorean theorem?",
-      answer: "a² + b² = c²",
+      answer: "a^2 + b^2 = c^2",
       category: "Math"
     },
     {
       question: "What is the formula for the area of a circle?",
-      answer: "πr²",
+      answer: "πr^2",
       category: "Math"
     },
     {
@@ -56,7 +56,7 @@ function App() {
       category: "CS"
     }
   ];
-  
+
   //sets initial indicies to default
   const [shuffledOrder, setOrder] = useState(() => {
     let order = [];
@@ -65,9 +65,12 @@ function App() {
     }
     return order;
   })
-  const [index, setIndex] = useState(0)
-  const [guess, setGuess] = useState("")
 
+  const [index, setIndex] = useState(0)
+  const [userGuess, setUserGuess] = useState("")
+  const [guessed, setGuessed] = useState("neutral");
+
+  //handles shuffle
   const handleShuffle = () => {
     const order = [...Array(flashcards.length).keys()]
 
@@ -76,23 +79,42 @@ function App() {
       //swaps elements
       [order[i], order[j]] = [order[j], order[i]]
     }
-
     setOrder(order)
   }
-
-
-  const shuffledIndices = shuffledOrder
-
+  //next card
   const nextCard = () => {
-    (index + 1) > shuffledIndices.length - 1 ? setIndex(0) : setIndex(index + 1)
+    (index + 1) > shuffledOrder.length - 1 ? setIndex(0) : setIndex(index + 1)
+    setGuessed("neutral");
+    setUserGuess("");
   }
-
+  //previous card
   const previousCard = () => {
-    (index - 1) < 0 ? setIndex(shuffledIndices.length - 1) : setIndex(index - 1)
+    (index - 1) < 0 ? setIndex(shuffledOrder.length - 1) : setIndex(index - 1)
+    setGuessed("neutral"); // Reset feedback
+    setUserGuess("");
+  }
+  //sets current flashcard
+  const currentCard = flashcards[shuffledOrder[index]]
+
+
+  //handles guess
+  const handleGuess = (e) => {
+    e.preventDefault();
+
+    const cleanUser = userGuess.trim().toLowerCase();
+    const cleanAnswer = currentCard.answer.trim().toLowerCase();
+    if(cleanAnswer === cleanUser){
+      setGuessed('correct')
+    }
+    else{
+      setGuessed('incorrect')
+    }
   }
 
-  const currentCard = flashcards[shuffledIndices[index]]
-
+  const handleInputChange = (e) => {
+    setUserGuess(e.target.value);
+    setGuessed("neutral")
+  }
 
   return (
     <div>
@@ -107,19 +129,26 @@ function App() {
       </h3>
       <h3>Number of cards: {flashcards.length}</h3>
       <Card
+        key={shuffledOrder[index]}
         question={currentCard.question}
         answer={currentCard.answer}
         category={currentCard.category}
       ></Card>
-      <div className='input-block'>
+      <form onSubmit={handleGuess} className='input-block'>
         <h3>Guess the answer here:</h3>
-        <input type="text" className='input-line' />
-        <button className='button-guess'></button>
-      </div>
+        <input
+          placeholder='Enter your guess'
+          type="text"
+          className={`input-line ${guessed}`}
+          value={userGuess}
+          onChange={handleInputChange}
+        />
+        <button className='button-guess'>Guess</button>
+      </form>
       <div className='buttons'>
-        <button onClick={previousCard} className='button-next'></button>
-        <button onClick={nextCard} className='button-back'></button>
-        <button onClick={handleShuffle} className='button-shuffle'></button>
+        <button onClick={previousCard} className='button-next'>← Back</button>
+        <button onClick={nextCard} className='button-back'>Next →</button>
+        <button onClick={handleShuffle} className='button-shuffle'>Shuffle</button>
       </div>
     </div>
 
